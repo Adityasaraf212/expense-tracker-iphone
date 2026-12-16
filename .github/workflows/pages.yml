@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Unpack payload
         run: |
-          echo "a2f31e885ee7f90643646c90f998a7a47e496508b0a74409bf424df332d5c417  payload.b64" | sha256sum -c -
+          test "$(tr -d "\n" < payload.b64 | sha256sum | cut -d" " -f1)" = "a2f31e885ee7f90643646c90f998a7a47e496508b0a74409bf424df332d5c417"
           base64 -d payload.b64 | tar xz
       - uses: actions/setup-node@v4
         with:
